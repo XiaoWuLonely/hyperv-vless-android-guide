@@ -1,0 +1,8 @@
+# 宿主机 Mihomo 顶层片段。合并到实际配置，替换所有占位符。
+listeners:
+  - name: "__VM_LISTENER_NAME__"
+    type: socks
+    listen: "__HOST_INTERNAL_IPV4__"
+    port: __PROXY_PORT__
+    udp: __UDP_ENABLED__
+    proxy: "__VLESS_NODE_NAME__"

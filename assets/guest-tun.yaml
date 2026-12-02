@@ -1,0 +1,38 @@
+# 来宾 Mihomo 本地配置。替换所有占位符再导入。
+mode: global
+ipv6: false
+
+proxies:
+  - name: "__GUEST_UPSTREAM_NAME__"
+    type: socks5
+    server: "__HOST_INTERNAL_IPV4__"
+    port: __PROXY_PORT__
+    udp: __UDP_ENABLED__
+
+proxy-groups:
+  - name: GLOBAL
+    type: select
+    proxies:
+      - "__GUEST_UPSTREAM_NAME__"
+
+tun:
+  enable: true
+  stack: gvisor
+  auto-route: true
+  auto-detect-interface: false
+  strict-route: true
+  route-exclude-address:
+    - "__HOST_INTERNAL_IPV4__/32"
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  nameserver:
+    - "__DOH_IP_HTTPS_URL__#__GUEST_UPSTREAM_NAME__"
+
+rules:
+  - "MATCH,__GUEST_UPSTREAM_NAME__"
